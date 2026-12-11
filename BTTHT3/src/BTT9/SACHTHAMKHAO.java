@@ -28,5 +28,9 @@ public class SACHTHAMKHAO extends SACH {
         return tong / n;
     }
 
+    public String toString() {
+        return super.toString() + "Thuế: " +thue +  "Thành tiền: "+ThanhTien();
+    }
+
 
 }

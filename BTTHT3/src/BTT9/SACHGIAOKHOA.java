@@ -17,6 +17,9 @@ public class SACHGIAOKHOA extends SACH {
         this.tinhTrang=tinhTrang;
     }
 
+    public String toString() {
+        return super.toString()+ "Tình trạng: "+tinhTrang + "Thành tiền: "+ThanhTien();
+    }
     public void In(){
         super.In();
         System.out.println("Tình trạng sách là: "+tinhTrang);

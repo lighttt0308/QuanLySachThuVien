@@ -1,5 +1,5 @@
 package BTT9;
 
-interface IThanhtien {
+public interface IThanhtien {
     double ThanhTien();
 }

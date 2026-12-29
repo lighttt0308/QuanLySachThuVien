@@ -1,36 +1,51 @@
 package BTT9;
 
+import java.util.Date;
 
 public class SACHTHAMKHAO extends SACH {
-    public double thue;
+    private double thue;
 
-    public double ThanhTien(){
-        return soLuong * donGia +thue;
-    }
+    public SACHTHAMKHAO(){}
 
-    public SACHTHAMKHAO(String masach, String ngaynhap, Double donGia, int soLuong, String nxb, Double thue){
-        super(masach,ngaynhap,donGia,soLuong,nxb);
+    public SACHTHAMKHAO(String masach, Date ngaynhap, Double donGia, int soLuong, String nxb,int namxuatban, Double thue){
+        super(masach,ngaynhap,donGia,soLuong,nxb,namxuatban);
         this.thue=thue;
     }
+
+    public void Nhap(){
+        super.Nhap();
+        do{
+            try {
+                System.out.println("Nhap thue: ");
+                thue = Double.parseDouble(sc.nextLine());
+                if(thue<0){
+                    throw new Exception(("Thue khong duoc am"));
+                }
+            }catch(Exception e){
+                thue=-1;
+                System.out.println("Thue khong hop le vui long nhap lai");
+            }
+        }while(thue<0);
+    }
+
     public void In() {
         super.In();
         System.out.println("Thuế: "+thue);
         System.out.println("Thành tiền là: " + ThanhTien());
     }
 
-    public double TrungBinhDonGia(SACHTHAMKHAO[] ds, int n) {
-        double tong = 0;
-        for (int i = 0; i < n; i++) {
-            tong =tong+ ds[i].donGia;
-        }
-        if (n == 0)
-            return 0;
-        return tong / n;
+    public double ThanhTien(){
+        return soLuong * donGia +thue;
     }
 
     public String toString() {
-        return super.toString() + "Thuế: " +thue +  "Thành tiền: "+ThanhTien();
+        return super.toString() + ",Thuế: " +thue +  ",Thành tiền: "+ThanhTien();
     }
 
-
+    public double getThue() {
+        return thue;
+    }
+    public void setThue(double thue){
+        this.thue=thue;
+    }
 }

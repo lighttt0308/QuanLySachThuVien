@@ -1,81 +1,113 @@
 
 package BTT9;
 
-import java.util.ArrayList;
+import java.util.Scanner;
 
 public class BTTH9 {
     public static void main(String[] args) {
+        DSSACH ds=new DSSACH();
+        Scanner sc= SACH.sc;
+        int chon;
+        do{
+            System.out.println("\n==========QUAN LY SACH THU VIEN============");
+            System.out.println("1.Them sach giao khoa");
+            System.out.println("2.Them sach tham khao");
+            System.out.println("3.Sua sach");
+            System.out.println("4.Xoa sach");
+            System.out.println("5.Tim sach");
+            System.out.println("6.Hien thi danh sach");
+            System.out.println("7.Tong tien tat ca sach");
+            System.out.println("8.Tong tien sach giao khoa");
+            System.out.println("9.Tong tien sach tham khao");
+            System.out.println("10.Trung binh don gia sach tham khao");
+            System.out.println("11.Xuat sach giao khoa theo nha xuat ban");
+            System.out.println("12.Ghi file");
+            System.out.println("13.Doc file");
+            System.out.println("0.Thoat");
+            System.out.print("Nhap lua chon: ");
 
-        // Tạo danh sách sách giáo khoa
-//        SACHGIAOKHOA[] ds1 = new SACHGIAOKHOA[3];
-//
-//        ds1[0] = new SACHGIAOKHOA("01", "20/11/2026", 50000.0, 10, "Kim Đồng", "Moi");
-//        ds1[1] = new SACHGIAOKHOA("02", "21/11/2026", 30000.0, 20, "Giáo Dục", "Cu");
-//        ds1[2] = new SACHGIAOKHOA("03", "22/11/2026", 40000.0, 15, "Kim Đồng", "Moi");
-//
-//        // Tạo danh sách sách tham khảo
-//        SACHTHAMKHAO[] ds = new SACHTHAMKHAO[3];
-//
-//        ds[0] = new SACHTHAMKHAO("04", "20/11/2026", 20000.0, 10, "Kim Đồng", 1000.0);
-//        ds[1] = new SACHTHAMKHAO("05", "21/11/2026", 30000.0, 20, "Giáo Dục", 2000.0);
-//        ds[2] = new SACHTHAMKHAO("06", "22/11/2026", 40000.0, 15, "Trẻ", 3000.0);
-//
-//        // Xuất danh sách sách giáo khoa
-//        double tongSGK = 0;
-//
-//        for (int i = 0; i < 3; i++) {
-//            ds1[i].In();
-//            tongSGK += ds1[i].ThanhTien();
-//        }
-//
-//        System.out.println("Tổng tiền sách giáo khoa: " + tongSGK);
-//
-//        // Xuất danh sách sách tham khảo
-//        double tongSTK = 0;
-//
-//        for (int i = 0; i < 3; i++) {
-//            ds[i].In();
-//            tongSTK += ds[i].ThanhTien();
-//        }
-//
-//        System.out.println("Tổng tiền sách tham khảo: " + tongSTK);
-//
-//        // Trung bình đơn giá sách tham khảo
-//        double tb = ds[0].TrungBinhDonGia(ds, 3);
-//
-//        System.out.println("Trung bình đơn giá sách tham khảo: " + tb);
-//
-//        // Xuất sách giáo khoa của nhà xuất bản X
-//        String x = "Kim Đồng";
-//
-//        System.out.println("Sách giáo khoa của NXB " + x);
-//
-//        for (int i = 0; i < 3; i++) {
-//            if (ds1[i].nxb.equalsIgnoreCase(x)) {
-//                ds1[i].In();
-//            }
-//        }
-//        SACHGIAOKHOA sgk=new SACHGIAOKHOA("001","01/01/2026",50000.0,20,"Kim Đồng","Moi");
-//        System.out.println(sgk.toString());
-//        SACHTHAMKHAO stk=new SACHTHAMKHAO("002","01/02/2026",10000.0,50,"Phan Lợi",100.0);
-//        System.out.println(stk.toString());
+            try{
+                chon=Integer.parseInt(sc.nextLine());
+                switch (chon){
+                    case 1:
+                        SACH sgk=new SACHGIAOKHOA();
+                        ds.themSach(sgk);
+                        break;
 
-        ArrayList <SACH> DanhsachSach=new ArrayList<>();
-        SACH sgk=new SACHGIAOKHOA("001", "01/01/2026",30000.0,10,"Kim Đồng","Moi");
-        SACH stk=new SACHTHAMKHAO("002","01/02/2026",10000.0,10,"Sự Thật",1000.0);
-        DanhsachSach.add(sgk);
-        DanhsachSach.add(stk);
+                    case 2:
+                        SACH stk=new SACHTHAMKHAO();
+                        ds.themSach(stk);
+                        break;
 
-        //Tính tổng tiền tất cả sách trong danh sách
-        double TongTien=0;
-        for(SACH s:DanhsachSach){
-            System.out.println("Mã sach: "+s.masach);
-            double ThanhTien =s.ThanhTien();
-            System.out.println("Thành tiền: "+s.ThanhTien());
-            TongTien+=ThanhTien;
-        }
-        System.out.println("Tổng tiền tất cả sách là: " + TongTien);
+                    case 3:
+                        System.out.println("Nhap ma sach cua sach can sua: ");
+                        String maSua=sc.nextLine();
+                        ds.suaSach(maSua);
+                        break;
 
+                    case 4:
+                        System.out.println("Nhap ma sach cua sach can xoa: ");
+                        String maXoa=sc.nextLine();
+                        ds.xoaSach(maXoa);
+                        break;
 
+                    case 5:
+                        System.out.println("Nhap ma sach cua sach can tim: ");
+                        String maTim=sc.nextLine();
+                        SACH s=ds.timSach(maTim);
+                        if(s!=null){
+                            s.In();
+                        }
+                        else{
+                            System.out.println("Khong tim thay sach can tim");
+                        }
+                        break;
+
+                    case 6:
+                        ds.hienThiDS();
+                        break;
+
+                    case 7:
+                        System.out.println("Tong tien tat ca sach: "+ds.TONGTIEN());
+                        break;
+
+                    case 8:
+                        System.out.println("Tong tien sach giao khoa: "+ds.TONGTIENSGK());
+                        break;
+
+                    case 9:
+                        System.out.println("Tong tien sach tham khao: "+ds.TONGTIENSTK());
+                        break;
+
+                    case 10:
+                        System.out.println("Trung binh don gia sach tham khao: "+ds.TINHTRUNGBINHDONGIASTK());
+                        break;
+
+                    case 11:
+                        System.out.println("Nhap nha xuat ban: ");
+                        String nxb=sc.nextLine();
+                        ds.XuatSGKTHEONHAXUATBAN(nxb);
+                        break;
+
+                    case 12:
+                        ds.ghiFile();
+                        break;
+
+                    case 13:
+                        ds.docFile();
+                        break;
+
+                    case 0:
+                        System.out.println("Thoat chuong trinh");
+                        break;
+
+                    default:
+                        System.out.println("Lua chon khong hop le");
+                }
+            }catch(Exception e){
+                System.out.println("Loi: "+e.getMessage());
+                chon=-1;
+            }
+        }while(chon!=0);
     }
 }

@@ -228,7 +228,13 @@ public class DSSACH {
             while((line=br.readLine()) !=null){
                 try{
                     String[] a=line.split("\\|");
+                    if(a.length<8){
+                        throw new Exception("Du lieu trong file khong du");
+                    }
                     String ma=a[1];
+                    if(timSach(ma)!=null){
+                        throw new Exception("Ma sach da ton tai");
+                    }
                     Date ngay=SACH.sdf.parse(a[2]);
                     double gia=Double.parseDouble(a[3]);
                     int sl=Integer.parseInt(a[4]);

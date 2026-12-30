@@ -65,14 +65,14 @@ public abstract class SACH implements IThanhtien {
         System.out.println("Nhap ma sach: ");
         masach=sc.nextLine();
         do{
-        try{
-            System.out.println("Nhap ngay nhap(dd/MM/yyyy): ");
-            ngaynhap=sdf.parse(sc.nextLine());
-        }
-        catch(Exception e){
-            ngaynhap=null;
-            System.out.println("Ngay nhap khong hop le");
-        }
+            try{
+                System.out.println("Nhap ngay nhap(dd/MM/yyyy): ");
+                ngaynhap=sdf.parse(sc.nextLine());
+            }
+            catch(Exception e){
+                ngaynhap=null;
+                System.out.println("Ngay nhap khong hop le");
+            }
         }while(ngaynhap==null);
         System.out.println("Nhap don gia sach: ");
         donGia=Double.parseDouble(sc.nextLine());

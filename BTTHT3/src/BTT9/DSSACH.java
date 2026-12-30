@@ -141,13 +141,15 @@ public class DSSACH {
 
     //Xuat sach giao khoa theo nha xuat ban
     public void XuatSGKTHEONHAXUATBAN(String nhaxuatban){
+        boolean timThay=false;
         for(SACH s: ds){
             if(s instanceof SACHGIAOKHOA && s.nxb.equalsIgnoreCase(nhaxuatban)){
-                System.out.println(s);
+                s.In();
+                timThay=true;
             }
-            else{
-                System.out.println("Khong tim thay nha xuat ban tuong ung");
-            }
+        }
+        if(timThay==false){
+            System.out.println("Khong tim thay sach giao khoa cua nha xuat ban nay!!!");
         }
     }
 

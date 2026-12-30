@@ -44,28 +44,67 @@ public class DSSACH {
     }
 
     //Sua sach
-    public void suaSach(String ma){
-        SACH s=timSach(ma);
-        if(s!=null){
+    public void suaSach(String ma) {
+        SACH s = timSach(ma);
+
+        if (s != null) {
+            String macu = s.masach;
+            Date ngaynhapcu = s.ngaynhap;
+            double dongiacu = s.donGia;
+            int soluongcu = s.soLuong;
+            String nxbcu = s.nxb;
+            int namxuatbancu = s.namxuatban;
+
+            String tinhtrangcu = null;
+            double thuecu = 0;
+
+            if (s instanceof SACHGIAOKHOA) {
+                tinhtrangcu = ((SACHGIAOKHOA) s).getTinhTrang();
+            }
+
+            if (s instanceof SACHTHAMKHAO) {
+                thuecu = ((SACHTHAMKHAO) s).getThue();
+            }
+
             System.out.println("Vui long nhap lai thong tin sach: ");
-            try{
+
+            try {
                 s.Nhap();
-                if(s.namxuatban<=0){
+
+                if (s.namxuatban <= 0) {
                     throw new Exception("Nam xuat ban khong hop le");
                 }
-                if(s.soLuong<0) {
-                    throw new Exception(("So luong khong hop le"));
+                if (s.soLuong < 0) {
+                    throw new Exception("So luong khong hop le");
                 }
-                if(s.donGia<0){
+                if (s.donGia < 0) {
                     throw new Exception("Don gia khong hop le");
                 }
+                if (timSach(s.masach) != s) {
+                    throw new Exception("Ma sach da ton tai");
+                }
+
                 System.out.println("Sua sach thanh cong!!!");
+
+            } catch (Exception e) {
+                s.masach = macu;
+                s.ngaynhap = ngaynhapcu;
+                s.donGia = dongiacu;
+                s.soLuong = soluongcu;
+                s.nxb = nxbcu;
+                s.namxuatban = namxuatbancu;
+
+                if (s instanceof SACHGIAOKHOA) {
+                    ((SACHGIAOKHOA) s).setTinhTrang(tinhtrangcu);
+                }
+
+                if (s instanceof SACHTHAMKHAO) {
+                    ((SACHTHAMKHAO) s).setThue(thuecu);
+                }
+
+                System.out.println("Loi: " + e.getMessage());
             }
-            catch(Exception e){
-                System.out.println("Loi: "+e.getMessage());
-            }
-        }
-        else{
+        } else {
             System.out.println("Khong tim thay sach!!!");
         }
     }

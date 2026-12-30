@@ -22,6 +22,9 @@ public class DSSACH {
             if(s.donGia<0){
                 throw new Exception("Don gia khong hop le");
             }
+            if(timSach(s.masach)!=null){
+                throw new Exception("Ma sach da ton tai");
+            }
             ds.add(s);
             System.out.println("Them sach thanh cong!!!");
         }
